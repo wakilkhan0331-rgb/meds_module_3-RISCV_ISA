@@ -1,0 +1,31 @@
+.data
+prompt:   .asciz "Enter an integer: "
+even_msg: .asciz "Even\n"
+odd_msg:  .asciz "Odd\n"
+
+.text
+.globl main
+main:
+    la   a0, prompt
+    li   a7, 4
+    ecall
+    li   a7, 5
+    ecall
+    
+    andi t0, a0, 1
+    bnez t0, is_odd
+    
+is_even:
+    la   a0, even_msg
+    li   a7, 4
+    ecall
+    j    exit
+
+is_odd:
+    la   a0, odd_msg
+    li   a7, 4
+    ecall
+
+exit:
+    li   a7, 10
+    ecall
