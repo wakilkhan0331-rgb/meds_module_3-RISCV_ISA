@@ -1,0 +1,26 @@
+.text
+.globl main
+
+main:
+    li t0, 10
+    mv t1, t0
+    li t2, 0
+    j next
+    li t3, 100
+
+next:
+    beqz t2, label
+    li t4, 50
+
+label:
+    bnez t0, continue
+    li t5, 100
+
+continue:
+    la t6, value
+    neg s0, t0
+    not s1, t0
+    li a7, 10
+    ecall
+.data
+value: .word 25

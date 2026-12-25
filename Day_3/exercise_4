@@ -1,0 +1,51 @@
+.data
+array: .word 10, 20, 30, 40, 50, 60, 70
+msg:   .asciz "Enter target value: "
+result_msg: .asciz "Search result (index): "
+
+.text
+.globl main
+
+main:
+    la a0, msg
+    li a7, 4
+    ecall
+    li a7, 5
+    ecall
+    mv t0, a0    
+    li t1, 0           
+    li t2, 6         
+    la t3, array
+
+binary_search:
+    bgt t1, t2, not_found
+    add t4, t1, t2
+    srli t4, t4, 1    
+    slli t5, t4, 2     
+    add t5, t3, t5
+    lw t6, 0(t5)
+    beq t0, t6, found
+    blt t0, t6, search_left
+    addi t1, t4, 1     
+    j binary_search
+
+search_left:
+    addi t2, t4, -1    
+    j binary_search
+
+found:
+    mv s0, t4         
+    j print_result
+
+not_found:
+    li s0, -1         
+
+print_result:
+    la a0, result_msg
+    li a7, 4
+    ecall
+    mv a0, s0
+    li a7, 1
+    ecall
+    li a7, 10
+    ecall
