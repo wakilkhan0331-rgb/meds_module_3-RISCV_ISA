@@ -1,0 +1,37 @@
+.data
+msg: .asciz "Result = "
+
+.text
+.globl main
+
+main:
+    li a0, 2
+    li a1, 10
+    jal ra, power
+    mv t0, a0
+    la a0, msg
+    li a7, 4
+    ecall
+    mv a0, t0
+    li a7, 1
+    ecall
+    li a7, 10
+    ecall
+
+power:
+    beq a1, zero, base_case
+    addi sp, sp, -16
+    sw ra, 12(sp)
+    sw a0, 8(sp)
+    sw a1, 4(sp)
+    addi a1, a1, -1
+    jal ra, power
+    lw t0, 8(sp)
+    mul a0, a0, t0
+    lw ra, 12(sp)
+    addi sp, sp, 16
+    ret
+
+base_case:
+    li a0, 1
+    ret

@@ -1,0 +1,26 @@
+
+.data
+.align 2
+memory: .space 12
+
+.text
+.globl main
+
+main:
+    li x2, 10
+    li x3, 5
+    li x6, 0x100
+    li x7, 25
+    la x8, memory
+
+    sub x1, x2, x3
+    ori x5, x6, 0xFF
+    sw x7, 8(x8)
+    beq x1, x2, branch_target
+
+    li a7, 10
+    ecall
+
+branch_target:
+    li a7, 10
+    ecall
