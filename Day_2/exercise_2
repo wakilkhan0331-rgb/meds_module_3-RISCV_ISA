@@ -1,0 +1,36 @@
+.data
+msg1: .asciz "Lower Byte: 0x"
+msg2: .asciz "\nSecond Byte: 0x"
+msg3: .asciz "\nUpper Half-Word: 0x"
+.text
+.globl main
+main:
+    li t0, 0xDEADBEEF
+    andi t1, t0, 0xFF
+    li a7, 4
+    la a0, msg1
+    ecall
+    mv a0, t1
+    li a7, 34
+    ecall
+    srli t2, t0, 8
+    andi t2, t2, 0xFF
+
+    li a7, 4
+    la a0, msg2
+    ecall
+
+    mv a0, t2
+    li a7, 34
+    ecall
+    srli t3, t0, 16
+
+    li a7, 4
+    la a0, msg3
+    ecall
+
+    mv a0, t3
+    li a7, 34
+    ecall
+    li a7, 10
+    ecall

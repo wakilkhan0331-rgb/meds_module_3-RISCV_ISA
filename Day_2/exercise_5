@@ -1,0 +1,73 @@
+.data
+value: .word 0xDEADBEEF
+
+msg1: .asciz "\nWord (offset 0): "
+msg2: .asciz "\nHalf-word (offset 0): "
+msg3: .asciz "\nHalf-word (offset 2): "
+msg4: .asciz "\nByte (offset 0): "
+msg5: .asciz "\nByte (offset 1): "
+msg6: .asciz "\nByte (offset 2): "
+msg7: .asciz "\nByte (offset 3): "
+
+.text
+.globl main
+
+main:
+    la t0, value
+    lw t1, 0(t0)
+    li a7, 4
+    la a0, msg1
+    ecall
+    mv a0, t1
+    li a7, 34
+    ecall
+    lh t2, 0(t0)
+    li a7, 4
+    la a0, msg2
+    ecall
+    mv a0, t2
+    li a7, 34
+    ecall
+    lh t3, 2(t0)
+
+    li a7, 4
+    la a0, msg3
+    ecall
+
+    mv a0, t3
+    li a7, 34
+    ecall
+    lb t4, 0(t0)
+    lb t5, 1(t0)
+    lb t6, 2(t0)
+    lb a1, 3(t0)
+    li a7, 4
+    la a0, msg4
+    ecall
+    mv a0, t4
+    li a7, 34
+    ecall
+    li a7, 4
+    la a0, msg5
+    ecall
+    mv a0, t5
+    li a7, 34
+    ecall
+    li a7, 4
+    la a0, msg6
+    ecall
+
+    mv a0, t6
+    li a7, 34
+    ecall
+
+    li a7, 4
+    la a0, msg7
+    ecall
+
+    mv a0, a1
+    li a7, 34
+    ecall
+
+    li a7, 10
+    ecall
